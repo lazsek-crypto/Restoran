@@ -1,4 +1,4 @@
-import { CalendarDays, Menu, Phone, UtensilsCrossed } from 'lucide-react';
+import { CalendarDays, Facebook, Instagram, Menu, Phone, UtensilsCrossed } from 'lucide-react';
 import { CITY, EMAIL, FACEBOOK, INSTAGRAM, IS_DEMO, PHONE, PHONE_HREF, STREET, VIBER, WHATSAPP } from '@/lib/config';
 import { LangToggle, OpenStatus } from './Bits';
 import T from './T';
@@ -15,14 +15,29 @@ const NAV = [
   [`/#kontakt`, 'Kontakt', 'Contact'],
 ] as const;
 
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+
+function Social({ className = '' }: { className?: string }) {
+  const icon = 'grid h-11 w-10 place-items-center text-sand sm:w-11 transition-colors hover:text-brass';
+  return (
+    <span className={`flex ${className}`}>
+      <a href={INSTAGRAM} {...external} aria-label="Instagram" className={icon}><Instagram aria-hidden="true" className="size-5" /></a>
+      <a href={FACEBOOK} {...external} aria-label="Facebook" className={icon}><Facebook aria-hidden="true" className="size-5" /></a>
+    </span>
+  );
+}
+
 export function Header() {
   return (
     <>
       <div className="border-b rule bg-ink text-[13px] text-sand">
-        <div className="shell flex min-h-10 items-center justify-between gap-6">
+        <div className="shell flex min-h-11 items-center justify-between gap-2 sm:gap-6">
           <span className="hidden sm:block">Blok 9, {STREET}</span>
           <OpenStatus />
-          <span className="hidden font-mono md:block">07:00–00:00</span>
+          <span className="flex items-center gap-3">
+            <span className="hidden font-mono md:block">07:00–00:00</span>
+            <Social className="-mr-3 max-[355px]:hidden" />
+          </span>
         </div>
       </div>
       <header className="sticky top-0 z-50 border-b rule bg-ink/80 backdrop-blur-xl">
@@ -63,8 +78,6 @@ export function MobileBar() {
   );
 }
 
-const external = { target: '_blank', rel: 'noopener noreferrer' };
-
 export function Footer() {
   const link = 'inline-flex min-h-11 items-center text-sand transition-colors hover:text-cream';
   return (
@@ -81,8 +94,8 @@ export function Footer() {
             {NAV.map(([href, me, en]) => <a key={href} href={href} className={link}><T me={me} en={en} /></a>)}
           </nav>
           <div className="grid content-start">
-            <a href={INSTAGRAM} {...external} className={link}>Instagram</a>
-            <a href={FACEBOOK} {...external} className={link}>Facebook</a>
+            <a href={INSTAGRAM} {...external} className={`${link} gap-2.5`}><Instagram aria-hidden="true" className="size-5" />Instagram</a>
+            <a href={FACEBOOK} {...external} className={`${link} gap-2.5`}><Facebook aria-hidden="true" className="size-5" />Facebook</a>
             <a href={WHATSAPP} {...external} className={link}>WhatsApp</a>
             <a href={VIBER} className={link}>Viber</a>
           </div>
