@@ -26,7 +26,7 @@ export const VIBER = 'viber://chat?number=%2B38267129020';
 export const STREET = 'Sava Čelebića 32/36';
 export const CITY = '81000 Podgorica';
 export const FACEBOOK = 'https://www.facebook.com/atriumpg/?locale=sr_RS';
-export const INSTAGRAM = 'https://www.instagram.com/p/C4jKl7hIeZ7/?hl=en';
+export const INSTAGRAM = 'https://www.instagram.com/atrium_pg/?hl=en';
 
 // The restaurant's own Google Maps pin. The coordinates in the brief
 // (42.4446, 19.2377) land about 650 m south of it.

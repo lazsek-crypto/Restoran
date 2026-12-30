@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Phone, Star } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Phone, Star } from 'lucide-react';
 import { CartNudge, MapOnDemand, QuickAdd } from '@/components/Bits';
 import DemoNote from '@/components/DemoNote';
 import { EventPlanner, ReservationForm } from '@/components/Forms';
@@ -293,8 +293,8 @@ export default function AtriumPage() {
                   <a href={DIRECTIONS_URL} {...external} className="btn btn-line"><T me="Kako do nas" en="Directions" /></a>
                 </div>
                 <div className="flex gap-6 border-t rule pt-4">
-                  <a href={INSTAGRAM} {...external} className="inline-flex min-h-11 items-center gap-1.5 hover:text-brass">Instagram <ArrowUpRight aria-hidden="true" className="size-4" /></a>
-                  <a href={FACEBOOK} {...external} className="inline-flex min-h-11 items-center gap-1.5 hover:text-brass">Facebook <ArrowUpRight aria-hidden="true" className="size-4" /></a>
+                  <a href={INSTAGRAM} {...external} className="inline-flex min-h-11 items-center gap-2 hover:text-brass"><Instagram aria-hidden="true" className="size-5" />Instagram <ArrowUpRight aria-hidden="true" className="size-4" /></a>
+                  <a href={FACEBOOK} {...external} className="inline-flex min-h-11 items-center gap-2 hover:text-brass"><Facebook aria-hidden="true" className="size-5" />Facebook <ArrowUpRight aria-hidden="true" className="size-4" /></a>
                 </div>
               </div>
             </div>
