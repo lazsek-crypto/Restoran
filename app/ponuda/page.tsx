@@ -16,7 +16,7 @@ import pMeni from '@/public/images/ponuda/p-meni.jpg';
 import pKorpa from '@/public/images/ponuda/p-korpa.jpg';
 import pPrac from '@/public/images/ponuda/p-prac.jpg';
 import pVozac from '@/public/images/ponuda/p-vozac.jpg';
-import hero from '@/public/images/ponuda/hero.jpg';
+import hero from '@/public/images/hero.webp';
 import '@/components/offer/offer.css';
 import './ponuda.css';
 

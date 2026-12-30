@@ -68,7 +68,7 @@ function Item({ item, sizes, ...shared }: { item: MenuItem; sizes: MenuItem[] } 
   if (drink && !sizes.length) {
     return (
       <li className={`lit flex items-center gap-4 border-b rule py-3 ${gone ? 'opacity-60' : ''}`}>
-        {item.photo && <div className="shot size-12 shrink-0 sm:size-16 rounded-xl"><Photo name={item.photo} alt="" sizes="64px" /></div>}
+        {item.photo && <div className="shot size-12 shrink-0 sm:size-16 rounded-xl"><Photo name={item.photo} alt="" sizes="(min-width: 640px) 64px, 48px" square /></div>}
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-xl leading-tight">{lang === 'en' ? item.en : item.me}</h3>
           <p className="mt-0.5 text-[15px] text-sand">{info}</p>
@@ -80,7 +80,7 @@ function Item({ item, sizes, ...shared }: { item: MenuItem; sizes: MenuItem[] } 
   return (
     <li className={`lit flex gap-4 border-b rule sm:gap-5 ${drink ? 'py-3' : 'py-5'} ${gone ? 'opacity-60' : ''}`}>
       {item.photo && (
-        <div className="shot size-28 shrink-0 rounded-2xl sm:size-40"><Photo name={item.photo} alt="" sizes="(min-width: 640px) 160px, 112px" /></div>
+        <div className="shot size-28 shrink-0 rounded-2xl sm:size-40"><Photo name={item.photo} alt="" sizes="(min-width: 640px) 160px, 112px" square /></div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-baseline justify-between gap-4">

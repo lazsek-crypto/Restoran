@@ -115,9 +115,22 @@ const PHOTOS: Record<PhotoName, StaticImageData> = {
   'stock-margherita': sMargherita, 'stock-diavolo': sDiavolo, 'stock-quattro-formaggi': sQuattroFormaggi, 'stock-beer-pizza': sBeerPizza, 'stock-capricciosa': sCapricciosa, 'stock-vegetariana': sVegetariana, 'stock-funghi': sFunghi, 'stock-pizza-curetina': sPizzaCuretina, 'stock-atrium-pizza-govedja': sAtriumPizzaGovedja, 'stock-sendvic-prsuta': sSendvicPrsuta, 'stock-sendvic-kulen': sSendvicKulen, 'stock-sendvic-curetina': sSendvicCuretina, 'stock-klub': sKlub, 'stock-tost-sunka': sTostSunka, 'stock-tost-kulen': sTostKulen, 'stock-popeci': sPopeci, 'stock-azijska': sAzijska, 'stock-piletina-zar': sPiletinaZar, 'stock-piletina-kikiriki': sPiletinaKikiriki, 'stock-biftek-zar': sBiftekZar, 'stock-ramstek-zar': sRamstekZar, 'stock-atrium-biftek': sAtriumBiftek, 'stock-medaljoni': sMedaljoni, 'stock-pasta-sir': sPastaSir, 'stock-classic-burger': sClassicBurger, 'stock-teleca-corba': sTelecaCorba, 'stock-carbonara': sCarbonara, 'stock-amatriciana': sAmatriciana, 'stock-seafood-pasta': sSeafoodPasta, 'stock-atrium-pasta': sAtriumPasta, 'stock-chicken-pesto': sChickenPesto, 'stock-formaggi-pasta': sFormaggiPasta, 'stock-vegetarian-pasta': sVegetarianPasta, 'stock-rizoto-more': sRizotoMore, 'stock-rizoto-piletina': sRizotoPiletina, 'stock-tortilja-piletina': sTortiljaPiletina, 'stock-tortilja-biftek': sTortiljaBiftek, 'stock-tortilja-povrce': sTortiljaPovrce, 'stock-cezar': sCezar, 'stock-grcka': sGrcka, 'stock-mijesana': sMijesana, 'stock-capreze': sCapreze, 'stock-tuna-salata': sTunaSalata, 'stock-bruskete-paradajz': sBrusketeParadajz, 'stock-plata-sireva': sPlataSireva, 'stock-sladoled': sSladoled, 'stock-cheesecake': sCheesecake, 'stock-pita-jabuka': sPitaJabuka, 'stock-slatke-krem': sSlatkeKrem, 'stock-kuvana-kafa': sKuvanaKafa, 'stock-espresso': sEspresso, 'stock-macchiato': sMacchiato, 'stock-cappuccino': sCappuccino, 'stock-caffe-latte': sCaffeLatte, 'stock-ice-coffee': sIceCoffee, 'stock-topla-cokolada': sToplaCokolada, 'stock-caj': sCaj, 'stock-limunada': sLimunada, 'stock-cijedjena-pomorandza': sCijedjenaPomorandza, 'stock-aperol-spritz': sAperolSpritz, 'stock-margarita': sMargarita, 'stock-mojito': sMojito, 'stock-negroni': sNegroni, 'stock-cosmopolitan': sCosmopolitan,
 };
 
-type Props = { name: PhotoName; alt: string; sizes: string; className?: string; position?: string; priority?: boolean };
+/** Where the dish sits when the frame is not the photo's own shape. Everything else is centred. */
+const FOCUS: Partial<Record<PhotoName, string>> = {
+  'atrium-burger': '22% 70%', 'biftek-ulje': '50% 80%', brancin: '50% 88%', bruskete: '50% 60%', engleski: '50% 75%', fit: '50% 78%', knedle: '38% 50%', losos: '50% 92%',
+  'piletina-punjena': '50% 82%', potaz: '50% 35%', stapici: '50% 48%', taljata: '50% 70%', tiramisu: '50% 92%', tortilja: '40% 50%',
+};
 
-/** Fills its parent, which sets the size, so nothing shifts while it loads. */
-export default function Photo({ name, alt, sizes, className = '', position, priority }: Props) {
-  return <Image src={PHOTOS[name]} alt={alt} fill sizes={sizes} priority={priority} quality={82} placeholder="blur" className={`object-cover ${className}`} style={{ objectPosition: position }} />;
+type Props = { name: PhotoName; alt: string; sizes: string; className?: string; position?: string; priority?: boolean; square?: boolean };
+
+/**
+ * Fills its parent, which sets the size, so nothing shifts while it loads.
+ * `square` is for thumbnails sized in px: a landscape photo cropped to a square
+ * is drawn wider than its frame, so it needs a wider file to stay sharp.
+ */
+export default function Photo({ name, alt, sizes, className = '', position, priority, square }: Props) {
+  const src = PHOTOS[name];
+  const stretch = square ? Math.max(1, src.width / src.height) : 1;
+  const fitted = sizes.replace(/(\d+)px(?!\))/g, (_, px: string) => `${Math.ceil(Number(px) * stretch)}px`);
+  return <Image src={src} alt={alt} fill sizes={fitted} priority={priority} quality={95} placeholder="blur" className={`object-cover ${className}`} style={{ objectPosition: position ?? FOCUS[name] }} />;
 }
