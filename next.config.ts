@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [95],
     // Phone-class widths first: with a desktop-only list a phone downloads a desktop image.
     deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1600, 1920, 2560],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],

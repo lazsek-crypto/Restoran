@@ -135,7 +135,7 @@ export default function AtriumPage() {
             <div className="grid gap-5 lg:grid-cols-2">
               <article data-rise className="panel spot lit flex flex-col overflow-hidden">
                 <div className="shot min-h-80 flex-1 rounded-t-[1.25rem] sm:min-h-[26rem]">
-                  <Photo name="taljata" alt="Biftek taljata sa parmezanom i rukolom" position="50% 70%" sizes="(min-width: 1024px) 46vw, 92vw" />
+                  <Photo name="taljata" alt="Biftek taljata sa parmezanom i rukolom" sizes="(min-width: 1024px) 46vw, 92vw" />
                 </div>
                 <div className="flex flex-wrap items-end justify-between gap-5 p-6 sm:p-8">
                   <div>
@@ -153,7 +153,7 @@ export default function AtriumPage() {
                 {others.map((item) => (
                   <article key={item.id} data-rise className="panel spot lit flex flex-col overflow-hidden">
                     <div className="shot aspect-[4/3] rounded-t-[1.25rem]">
-                      <Photo name={item.photo!} alt={item.me} position="50% 62%" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw" />
+                      <Photo name={item.photo!} alt={item.me} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw" />
                     </div>
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-baseline justify-between gap-3">
@@ -240,12 +240,12 @@ export default function AtriumPage() {
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="grid content-start gap-5 sm:grid-cols-2 lg:col-span-7">
                 {([
-                  ['basta', 'Natkrivena bašta', 'Zelenilo i mir, po kiši jednako kao po suncu.', 'Covered garden', 'Greenery and quiet, in the rain as much as in the sun.', 'aspect-[4/3] sm:col-span-2'],
-                  ['bar', 'Bar i enterijer', 'Topla svjetla, točeno pivo i kokteli do ponoći.', 'Bar and interior', 'Warm light, draught beer and cocktails until midnight.', 'aspect-[4/5]'],
-                  ['privatna-sala', 'Privatna sala', 'Za poslovne ručkove i proslave, od 6 do 30 osoba.', 'Private room', 'For business lunches and celebrations, 6 to 30 people.', 'aspect-[4/5]'],
-                ] as const).map(([photo, me, dme, en, den, ratio]) => (
+                  ['basta', 'Natkrivena bašta', 'Zelenilo i mir, po kiši jednako kao po suncu.', 'Covered garden', 'Greenery and quiet, in the rain as much as in the sun.', 'aspect-[4/3] sm:col-span-2', '(min-width: 1024px) 54vw, 92vw'],
+                  ['bar', 'Bar i enterijer', 'Topla svjetla, točeno pivo i kokteli do ponoći.', 'Bar and interior', 'Warm light, draught beer and cocktails until midnight.', 'aspect-[4/5]', '(min-width: 1024px) 27vw, (min-width: 640px) 46vw, 92vw'],
+                  ['privatna-sala', 'Privatna sala', 'Za poslovne ručkove i proslave, od 6 do 30 osoba.', 'Private room', 'For business lunches and celebrations, 6 to 30 people.', 'aspect-[4/5]', '(min-width: 1024px) 27vw, (min-width: 640px) 46vw, 92vw'],
+                ] as const).map(([photo, me, dme, en, den, ratio, sizes]) => (
                   <figure key={photo} data-rise className={`shot rounded-2xl ${ratio}`}>
-                    <Photo name={photo} alt="" sizes="(min-width: 1024px) 54vw, 92vw" />
+                    <Photo name={photo} alt="" sizes={sizes} />
                     <figcaption className="absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-ink via-ink/75 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
                       <span className="block font-display text-3xl sm:text-4xl"><T me={me} en={en} /></span>
                       <span className="mt-1 block text-cream/85"><T me={dme} en={den} /></span>

@@ -31,6 +31,7 @@
     "eslint": "9.39.1",
     "eslint-config-next": "16.0.8",
     "pdf-lib": "^1.17.1",
+    "sharp": "^0.34.5",
     "tailwindcss": "4.1.11",
     "typescript": "5.9.3"
   },
