@@ -29,7 +29,8 @@ const nextConfig: NextConfig = {
       },
       // The last matching rule wins: only these two screens may ask for GPS.
       ...['/vozac', '/meni'].map((source) => ({ source, headers: [permissions('(self)')] })),
-      { source: '/atrium-ponuda.pdf', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // The pages are what Google should show, not the files.
+      { source: '/:file(atrium-.+\\.pdf|atrium-meni-print\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
 };

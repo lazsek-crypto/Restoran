@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Leaf, LocateFixed, Minus, Plus, Search, ShoppingBag, X } from 'lucide-react';
+import { Download, Leaf, LocateFixed, Minus, Plus, Printer, Search, ShoppingBag, X } from 'lucide-react';
 import { addToCart, clearCart, noteInCart, useCart, type CartLine } from '@/lib/cart';
 import { placeOrder, trackingLink, useRoom } from '@/lib/client';
 import { DELIVERY_MIN, PHONE, STREET, ZONES, euro } from '@/lib/config';
@@ -334,6 +334,10 @@ export default function MenuApp() {
         </p>
         <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-sand">
           {t('Ako imaš alergiju, uvijek pitaj osoblje. Neke fotografije su ilustrativne.', 'If you have an allergy, always ask the staff. Some photos are illustrative.')}
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-7 text-[15px]">
+          <a href={t('/atrium-meni.pdf', '/atrium-menu-en.pdf')} download className="inline-flex min-h-11 items-center gap-2 text-brass underline-offset-4 hover:underline"><Download aria-hidden="true" className="size-4" />{t('Preuzmi PDF meni', 'Download the PDF menu')}</a>
+          <a href="/meni-pdf" className="inline-flex min-h-11 items-center gap-2 text-sand underline-offset-4 hover:text-cream hover:underline"><Printer aria-hidden="true" className="size-4" />{t('Printuj meni', 'Print the menu')}</a>
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-[22rem_1fr] lg:items-center">
           <label className="relative block">

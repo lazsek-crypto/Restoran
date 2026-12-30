@@ -1,0 +1,134 @@
+/* The paper menu. Plain CSS on purpose: scripts/generate-menu-pdf.mjs also puts this
+   file into the standalone public/atrium-meni-print.html. */
+.pm {
+  --page-w: 210mm; --page-h: 297mm; /* tall and slim: 110mm, and the same in @page */
+  --bleed: 0mm; /* 3mm in the print shop file */
+  --bg: #161310; --ink: #f4efe6; --muted: #b5aa99; --brass: #c8a26a; --hair: rgb(200 162 106 / .5);
+  --serif: var(--font-instrument), Georgia, serif; --sans: var(--font-jakarta), system-ui, sans-serif;
+  background: #2a2520; color: var(--ink); font-family: var(--sans);
+}
+.pm:has(#pm-light:checked) {
+  --bg: #faf7f2; --ink: #1c1815; --muted: #5d554c; --brass: #80592a; --hair: #9a7b46; background: #d9d3c8;
+}
+.pm * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pm ul { list-style: none; margin: 0; padding: 0; }
+.pm h2, .pm h3, .pm h4, .pm p { margin: 0; font-weight: 400; text-wrap: initial; }
+.pm abbr { text-decoration: none; }
+html:not([data-lang="en"]) [data-l="en"], html[data-lang="en"] [data-l="me"] { display: none; }
+
+@page { size: A4 portrait; margin: 0; }
+
+.pm-page {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+  width: calc(var(--page-w) + 2 * var(--bleed)); height: calc(var(--page-h) + 2 * var(--bleed));
+  padding: calc(13mm + var(--bleed)) calc(16mm + var(--bleed)) calc(11mm + var(--bleed));
+  background: var(--bg); break-after: page; page-break-after: always; break-inside: avoid;
+}
+.pm-page:last-child { break-after: auto; page-break-after: auto; }
+
+.pm-running, .pm-foot { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pm-running { text-align: center; padding-bottom: 5mm; }
+.pm-foot { display: flex; justify-content: space-between; gap: 6mm; margin-top: auto; padding-top: 3mm; border-top: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+.pm-foot .pm-key { letter-spacing: .02em; text-transform: none; }
+
+.pm-body { flex: 1; display: flex; flex-direction: column; gap: 9mm; min-height: 0; }
+.pm-cols, .pm-wide .pm-group { display: grid; grid-template-columns: 1fr 1fr; column-gap: 11mm; }
+.pm-cols > div { display: flex; flex-direction: column; gap: 9mm; min-width: 0; }
+
+.pm-section > header { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; padding-bottom: 2mm; margin-bottom: 4.500mm; border-bottom: 1px solid var(--hair); break-inside: avoid; break-after: avoid; }
+.pm-section h2 { font: italic 27pt/1 var(--serif); color: var(--brass); }
+.pm-section > header p { font-size: 8.500pt; color: var(--muted); }
+.pm-group + .pm-group { margin-top: 5mm; }
+.pm-group h4 { margin-bottom: 1.800mm; font-size: 8pt; font-weight: 600; letter-spacing: .04em; color: var(--brass); break-after: avoid; }
+.pm-group ul { min-width: 0; }
+
+.pm-dish { break-inside: avoid; page-break-inside: avoid; }
+.pm-dish + .pm-dish { margin-top: var(--gap); }
+.pm-line { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+.pm-dish h3 { font: 15pt/1.08 var(--serif); text-wrap: balance; }
+.pm-dish abbr { margin-left: 1.800mm; font: 600 7pt/1 var(--sans); letter-spacing: .04em; color: var(--brass); }
+.pm-prices { display: flex; flex-shrink: 0; gap: 3.500mm; font-size: 10pt; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.pm-prices small { margin-right: 1.800mm; font-size: 8pt; color: var(--muted); }
+.pm-prices b { font-weight: 600; }
+.pm-prices span:last-child b { display: inline-block; min-width: 12.500mm; text-align: right; }
+/* Three sizes do not fit beside the name. */
+.pm-line:has(span:nth-child(3)) { flex-wrap: wrap; row-gap: 1mm; }
+.pm-prices:has(span:nth-child(3)) { margin-left: auto !important; }
+.pm-desc { max-width: 78mm; margin-top: 1mm !important; font-size: 9.200pt; line-height: 1.38; color: var(--muted); }
+
+.pm-drinks .pm-dish h3 { font-size: 14pt; }
+
+/* Chef's pick: a hairline frame that hangs outside the column, so the text and prices stay aligned. */
+.pm-chef { position: relative; margin-block: 2.600mm 2.600mm; }
+.pm-chef::before { content: ""; position: absolute; inset: -2.200mm -2.800mm; border: .5pt solid var(--brass); }
+.pm-dish + .pm-chef, .pm-chef + .pm-dish { margin-top: calc(var(--gap) + 2.500mm); }
+.pm-chef + .pm-chef { margin-top: calc(var(--gap) + 5mm); }
+.pm-pick { margin-bottom: .8mm !important; font-size: 7.500pt; font-weight: 600; color: var(--brass); }
+
+.pm-cover { padding: calc(11mm + var(--bleed)); }
+.pm-frame { flex: 1; display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 34mm; border: .5pt solid var(--brass); }
+.pm-logo { display: flex; flex-direction: column; align-items: center; width: 112mm; }
+.pm-logo svg { width: 100%; height: auto; }
+.pm-logo > span { margin-top: 7mm; font: 500 9pt/1 var(--sans); letter-spacing: .42em; text-indent: .42em; color: var(--brass); }
+.pm-tagline { margin-top: 13mm !important; font: italic 19pt/1.2 var(--serif); }
+.pm-arches { flex: 1; min-height: 0; width: 100%; margin-top: 10mm; color: var(--brass); }
+.pm-arches-low { flex: none; position: absolute; inset: auto calc(16mm + var(--bleed)) calc(19mm + var(--bleed)); width: calc(var(--page-w) - 32mm); height: 58mm; margin: 0; overflow: visible; }
+.pm-cover-foot { display: flex; justify-content: space-between; width: 100%; padding: 6mm 9mm; border-top: .5pt solid var(--brass); font-size: 10pt; color: var(--ink); }
+
+.pm-back { padding-top: calc(38mm + var(--bleed)); }
+.pm-back-top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pm-back h2 { font: 40pt/1.05 var(--serif); }
+.pm-back h2 em { color: var(--brass); }
+.pm-back-top > p { margin-top: 7mm; font-size: 10.500pt; color: var(--muted); }
+/* Always dark on light: many phone cameras fail on an inverted code. */
+.pm-qr { display: block; margin-top: 12mm; padding: 4.500mm; background: #f4efe6; }
+.pm-qr svg { display: block; width: 38mm; height: 38mm; }
+.pm-back-top > .pm-url { margin-top: 6mm; font-size: 11pt; color: var(--ink); }
+.pm-facts { display: grid; grid-template-columns: 1.25fr 1.35fr .8fr .8fr; gap: 6mm; margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--hair); }
+.pm-facts h3 { font: italic 14pt/1 var(--serif); color: var(--brass); }
+.pm-facts p { margin-top: 2.200mm; font-size: 9pt; line-height: 1.5; }
+.pm-allergens { margin: 9mm 0 8mm !important; font-size: 8.500pt; line-height: 1.5; color: var(--muted); }
+.pm-back .pm-foot { margin-top: 0; }
+
+.pm-bar { position: sticky; top: 0; z-index: 80; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem max(1rem, calc(50vw - 105mm)); background: rgb(14 12 10 / .96); color: #f4efe6; font-size: .9rem; }
+.pm-bar a, .pm-bar button, .pm-switch { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px; font: inherit; font-weight: 500; color: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.pm-bar button { background: none; }
+.pm-bar button, .pm-press { border: 1px solid rgb(244 239 230 / .28); }
+.pm-bar button:hover, .pm-bar .pm-press:hover { border-color: #c8a26a; }
+.pm-bar .pm-return { margin-right: auto; padding-left: 0; }
+.pm-bar .pm-get { background: #c8a26a; color: #0e0c0a; font-weight: 600; }
+.pm-switch { gap: .5rem; }
+.pm-switch input { width: 1.1rem; height: 1.1rem; accent-color: #c8a26a; }
+.pm:has(#pm-light:checked) .pm-if-dark, .pm:not(:has(#pm-light:checked)) .pm-if-light { display: none; }
+html[data-lang="en"] .pm-bar [data-l="me"], html:not([data-lang="en"]) .pm-bar [data-l="en"] { display: none; }
+
+@media screen {
+  .pm main { padding-block: 2rem; }
+  .pm-page { margin: 0 auto 2rem; }
+}
+/* A phone gets the same menu as one readable column instead of a shrunken sheet. */
+@media screen and (max-width: 52rem) {
+  .pm main { padding: 0; }
+  .pm-page { width: auto; height: auto; margin: 0; padding: 2.5rem 1.25rem; }
+  .pm-cover { min-height: 90svh; padding: .75rem; }
+  .pm-frame { padding-top: 4rem; }
+  .pm-arches-low { display: none; }
+  .pm-logo { width: 74%; }
+  .pm-tagline { text-align: center; }
+  .pm-cols, .pm-wide .pm-group { grid-template-columns: minmax(0, 1fr); }
+  .pm-wide .pm-group ul + ul { margin-top: var(--gap); }
+  .pm-cols { row-gap: 9mm; }
+  .pm-desc { font-size: .9rem; }
+  .pm-dish h3 { font-size: 1.35rem; }
+  .pm-prices { font-size: .95rem; }
+  .pm-prices small { font-size: .8rem; }
+  .pm-foot { flex-wrap: wrap; margin-top: 2.5rem; }
+  .pm-facts { grid-template-columns: 1fr 1fr; margin-top: 3rem; }
+  .pm-bar { padding-inline: 1rem; }
+  .pm-press { display: none !important; }
+}
+@media print {
+  .grain::before, .pm-bar { display: none !important; }
+  html, body, .pm { background: #161310 !important; }
+  html:has(#pm-light:checked), html:has(#pm-light:checked) :is(body, .pm) { background: #faf7f2 !important; }
+}
