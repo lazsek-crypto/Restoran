@@ -10,7 +10,7 @@
 }
 @media screen and (min-width: 52rem) {
   .offer main { padding-top: 2.5rem; }
-  .sheet { margin: 0 auto 2.5rem; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+  .sheet { height: auto; min-height: var(--sheet-h); margin: 0 auto 2.5rem; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
 }
 @media print {
   .grain::before, .offer-bar { display: none !important; }

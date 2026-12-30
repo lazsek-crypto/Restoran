@@ -17,3 +17,8 @@
   @page { size: A4 portrait; margin: 0; }
   html, body, .offer { background: #0e0c0a !important; }
 }
+
+/* Contact stays under the thumb on a phone; wide screens and paper have it on the last sheet. */
+.offer-cta { position: sticky; bottom: 0; z-index: 50; display: flex; gap: .6rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: rgb(14 12 10 / .95); border-top: 1px solid rgb(200 162 106 / .28); }
+.offer-cta .btn { flex: 1; }
+@media print, (min-width: 52rem) { .offer-cta { display: none; } }
