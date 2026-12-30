@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Facebook, Instagram, Phone, Star } from 'lucide-react';
+import { ArrowUpRight, Download, Facebook, Instagram, Phone, Star } from 'lucide-react';
 import { CartNudge, MapOnDemand, QuickAdd } from '@/components/Bits';
 import DemoNote from '@/components/DemoNote';
 import { EventPlanner, ReservationForm } from '@/components/Forms';
@@ -175,6 +175,13 @@ export default function AtriumPage() {
                 </a>
               ))}
             </nav>
+            <p className="mt-6 text-[15px] text-brass">
+              {([['me', '/atrium-meni.pdf', 'Preuzmi PDF meni'], ['en', '/atrium-menu-en.pdf', 'Download the PDF menu']] as const).map(([lang, href, label]) => (
+                <span key={lang} data-l={lang} lang={lang === 'en' ? 'en' : undefined}>
+                  <a href={href} download className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"><Download aria-hidden="true" className="size-4" />{label}</a>
+                </span>
+              ))}
+            </p>
           </div>
         </section>
 
