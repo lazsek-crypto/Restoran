@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+
+/* The offer at /ponuda: a real A4 sheet in print and on wide screens, reflowed on a phone. */
+@custom-variant a4 { @media print, (min-width: 52rem) { @slot; } }
+
+@theme {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-ink: #0e0c0a;
+  --color-coal: #161310;
+  --color-ash: #211c17;
+  --color-cream: #f4efe6;
+  --color-sand: #b5aa99;
+  --color-brass: #c8a26a;
+  --color-leaf: #9ccc8f;
+  --color-ember: #f0a58a;
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { color-scheme: dark; background: #0e0c0a; scroll-padding-top: 5.5rem; }
+  body { overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #c8a26a; outline-offset: 3px; }
+  button, select, summary { cursor: pointer; }
+  ::selection { background: #c8a26a; color: #0e0c0a; }
+
+  /* Both languages are in the page; the one not chosen is not rendered. */
+  html:not([data-lang="en"]) [data-l="en"], html[data-lang="en"] [data-l="me"] { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .marquee { animation: marquee 48s linear infinite; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+  .route-draw { animation: route-draw 6s linear infinite; }
+  .shot::after { transition: transform 1.1s var(--ease-glide); }
+  .drawer { animation: drawer .45s var(--ease-glide); }
+  .toast { animation: toast .4s var(--ease-glide); }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-dot { 50% { opacity: .35; } }
+@keyframes route-draw { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes drawer { from { transform: translateX(100%); } }
+@keyframes toast { from { transform: translateY(1rem); opacity: 0; } }
+
+.grain::before {
+  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: max(1.25rem, 4vw); }
+  .rule { border-color: rgb(200 162 106 / .18); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .7rem 1.6rem;
+    border-radius: 999px; font-weight: 600; line-height: 1.2; text-align: center;
+    transition: transform .35s var(--ease-glide), background-color .2s, border-color .2s, color .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-brass { background: #c8a26a; color: #0e0c0a; }
+  .btn-brass:hover:not(:disabled) { background: #dab985; }
+  .btn-line { border: 1px solid rgb(244 239 230 / .28); color: #f4efe6; }
+  .btn-line:hover:not(:disabled) { border-color: #c8a26a; color: #dab985; }
+  .btn-small { min-height: 2.75rem; padding: .45rem 1.1rem; font-size: .9rem; }
+
+  .field {
+    width: 100%; min-height: 3.1rem; padding: .7rem .95rem; border-radius: .75rem; font-size: 1rem;
+    color: #f4efe6; background-color: #0e0c0a; border: 1px solid rgb(181 170 153 / .4);
+  }
+  .field::placeholder { color: #8d8475; }
+  .field:hover { border-color: rgb(200 162 106 / .7); }
+
+  .panel { position: relative; background: #161310; border: 1px solid rgb(200 162 106 / .16); border-radius: 1.25rem; }
+
+  /* Food photo: hairline brass frame, glass edge, and a vignette that sinks it into the page. */
+  .shot { position: relative; overflow: hidden; border: 1px solid rgb(200 162 106 / .2); transition: border-color .45s; }
+  .shot > img { filter: contrast(1.06) saturate(1.15) brightness(.98); transition: filter .6s, transform 1.2s var(--ease-glide); }
+  .shot::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+    background: linear-gradient(to top, rgb(14 12 10 / .75), transparent 45%, rgb(255 255 255 / .04));
+  }
+  .shot::after {
+    content: ""; position: absolute; inset: -20% -60%; z-index: 1; pointer-events: none; transform: translateX(-70%);
+    background: linear-gradient(105deg, transparent 42%, rgb(255 244 224 / .2) 50%, transparent 58%);
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .4rem 1rem; border-radius: 999px;
+    border: 1px solid rgb(181 170 153 / .3); font-size: .925rem; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .chip:hover { border-color: #c8a26a; }
+  .chip[aria-pressed="true"], .chip[aria-current="true"], .chip:has(input:checked) { background: #f4efe6; border-color: #f4efe6; color: #0e0c0a; }
+  .chip:has(input:focus-visible) { outline: 2px solid #c8a26a; outline-offset: 3px; }
+
+  .noscroll { scrollbar-width: none; }
+  .noscroll::-webkit-scrollbar { display: none; }
+}
+
+@media (hover: hover) {
+  :is(.shot, .lit):hover, .lit:hover .shot { border-color: rgb(200 162 106 / .55); }
+  .shot:hover > img, .lit:hover .shot > img { filter: contrast(1.06) saturate(1.15) brightness(1.04); transform: scale(1.04); }
+  .shot:hover::after, .lit:hover .shot::after { transform: translateX(70%); }
+}
+
+/* Panel edge that lights up under the pointer; --mx/--my come from Motion. */
+@media (hover: hover) {
+  .spot::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), #c8a26a, transparent 70%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .spot:hover::after { opacity: 1; }
+}
+
+/* Map: OpenStreetMap tiles toned down to the palette. The grid behind them is
+   what shows if tiles cannot load; pins and route are drawn either way. */
+.atrium-map {
+  background-color: #14110e !important;
+  background-image: linear-gradient(rgb(200 162 106 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(200 162 106 / .1) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important; font-family: inherit !important; isolation: isolate;
+}
+.atrium-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) sepia(.35) saturate(.55) brightness(.82) contrast(.95); }
+.atrium-map.leaflet-container .leaflet-control-attribution { background: rgb(14 12 10 / .8); color: #b5aa99; }
+.atrium-map.leaflet-container .leaflet-control-attribution a { color: #dab985; }
+.atrium-map.leaflet-container .leaflet-bar a { background: #161310; color: #f4efe6; border-color: rgb(200 162 106 / .3); }
+.pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 999px; font: 600 12px/1.2 var(--font-sans); white-space: nowrap; background: #f4efe6; color: #0e0c0a; box-shadow: 0 4px 14px rgb(0 0 0 / .5); }
+.pin-home { background: #0e0c0a; color: #f4efe6; border: 1px solid #c8a26a; }
+.pin-car { background: #c8a26a; }
+.leaflet-marker-icon.car { transition: transform .9s linear; z-index: 900 !important; }
+.leaflet-zoom-anim .leaflet-marker-icon.car { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .shot > img { transition: none; }
+  .shot:hover > img, .lit:hover .shot > img { transform: none; }
+}

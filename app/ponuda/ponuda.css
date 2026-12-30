@@ -1,0 +1,19 @@
+.offer {
+  --sheet-w: 210mm; --sheet-h: 297mm; --sheet-pad: 15mm 16mm 13mm;
+  --offer-accent: #c8a26a; --phone-bg: #0e0c0a; --laptop-bar: #211c17;
+  background: #26211c;
+}
+.sheet { background: #0e0c0a; color: #f4efe6; }
+.sheet-light { background: #f4efe6; color: #0e0c0a; }
+.sheet-light ::selection { background: #0e0c0a; color: #f4efe6; }
+.muted { color: #b5aa99; }
+.sheet-light .muted { color: #5d5548; }
+.gold { color: #c8a26a; }
+.sheet-light .gold { color: #80592a; }
+.line { border-color: rgb(200 162 106 / .28); }
+.sheet-light .line { border-color: rgb(14 12 10 / .16); }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body, .offer { background: #0e0c0a !important; }
+}

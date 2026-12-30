@@ -1,0 +1,48 @@
+/* Client offers: printable sheets, the bar above them, and the device frames.
+   Each offer's own css sets the colours, @page and the --sheet-* sizes. */
+.offer h1, .offer h2, .offer h3 { text-wrap: balance; }
+.offer * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; overflow: hidden; padding: 3rem 1.25rem; }
+
+/* On a phone a sheet is an ordinary section that grows with its text. */
+@media print, (min-width: 52rem) {
+  .sheet { width: var(--sheet-w); height: var(--sheet-h); padding: var(--sheet-pad); display: flex; flex-direction: column; }
+}
+@media screen and (min-width: 52rem) {
+  .offer main { padding-top: 2.5rem; }
+  .sheet { margin: 0 auto 2.5rem; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+}
+@media print {
+  .grain::before, .offer-bar { display: none !important; }
+  .sheet { break-after: page; break-inside: avoid; }
+  .sheet:last-of-type { break-after: auto; }
+}
+
+.offer-bar { position: sticky; top: 0; z-index: 50; background: rgb(12 12 13 / .95); border-bottom: 1px solid rgb(255 255 255 / .1); }
+.offer-bar > div { display: flex; align-items: center; gap: .5rem; max-width: var(--sheet-w); margin: 0 auto; padding: .6rem 1rem; }
+.offer-bar a, .offer-bar button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: .925rem; font-weight: 600; color: #e9e6e0; }
+.offer-bar a:first-child { margin-right: auto; font-weight: 400; }
+.offer-bar a:hover, .offer-bar button:hover { color: #fff; }
+.offer-bar button, .offer-bar .offer-pdf { padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .28); }
+.offer-bar .offer-pdf { background: var(--offer-accent); border-color: var(--offer-accent); color: #0c0c0d; }
+.offer-bar .offer-pdf:hover { color: #0c0c0d; filter: brightness(1.1); }
+.offer-bar svg { width: 1rem; height: 1rem; }
+@media (max-width: 26rem) { .offer-bar button span { display: none; } }
+
+.device-shot { display: block; width: 100%; height: auto; }
+.laptop-screen { overflow: hidden; border-radius: .7cqw; }
+.phone-screen { overflow: hidden; border-radius: 11.5cqw; background: var(--phone-bg); }
+.device { container-type: inline-size; }
+
+.laptop-lid { margin-inline: 5cqw; padding: 1.3cqw 1.2cqw 1.6cqw; border-radius: 2cqw 2cqw 0 0; background: #050505; border: .25cqw solid #6f6a63; border-bottom: 0; }
+.laptop-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 3.3cqw; background: var(--laptop-bar); }
+.laptop-dots { position: absolute; left: 1.5cqw; display: flex; gap: .7cqw; }
+.laptop-dots i { width: .95cqw; height: .95cqw; border-radius: 50%; background: #5d5548; }
+.laptop-address { min-width: 34cqw; padding: .45cqw 2cqw; border-radius: 9cqw; background: #0e0c0a; color: #f4efe6; font-size: 1.35cqw; line-height: 1.3; text-align: center; }
+.laptop-base { position: relative; height: 2.3cqw; border-radius: .4cqw .4cqw 2.4cqw 2.4cqw; background: linear-gradient(#d9d4cb, #a19a8f 35%, #5c564e); }
+.laptop-base::before { content: ""; position: absolute; left: 43%; right: 43%; top: 0; height: .9cqw; border-radius: 0 0 1cqw 1cqw; background: #6b655c; }
+
+.phone { padding: 2.9cqw; border-radius: 14.500cqw; background: #050505; border: .9cqw solid #8a8379; }
+.phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 11.5cqw; padding: 1.5cqw 8cqw 0 9cqw; background: var(--phone-bg); color: #f4f4f2; font-size: 4cqw; font-weight: 600; }
+.phone-status i { position: absolute; left: 50%; top: 3cqw; width: 27cqw; height: 7.4cqw; border-radius: 9cqw; background: #000; transform: translateX(-50%); }
+.phone-status svg { width: 15cqw; }
