@@ -2,8 +2,7 @@
  * Contact details, prices of delivery and the switch from demo to real orders.
  *
  * Demo (default): every visitor gets a private sandbox, nothing reaches the
- * restaurant, and the pages stay out of Google. Live needs all of these env
- * vars, then a redeploy:
+ * restaurant. Live needs all of these env vars, then a redeploy:
  *   NEXT_PUBLIC_RESTORAN_LIVE=1
  *   RESTORAN_ADMIN_PIN          at least 6 characters
  *   KV_REST_API_URL, KV_REST_API_TOKEN   (free Upstash Redis from Vercel's marketplace)

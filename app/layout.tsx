@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-import { IS_DEMO, SITE_URL } from '@/lib/config';
+import { SITE_URL } from '@/lib/config';
 import './globals.css';
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-jakarta', display: 'swap' });
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: '%s | Atrium Gastro Bar' },
   description,
-  // Demo ne prima narudžbe, pa ne ide u Google. Otvara se sam kad naručivanje proradi.
-  robots: { index: !IS_DEMO, follow: !IS_DEMO },
+  // Javne strane idu u Google. Interne (/admin, /vozac, /pracenje, /ponuda) same postavljaju noindex.
+  robots: { index: true, follow: true },
   formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
     type: 'website',
