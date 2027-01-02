@@ -31,7 +31,7 @@ const sans = (await Promise.all([400, 500, 600].flatMap((w) => ['latin-ext', 'la
   return `@font-face{font-family:"Atrium Sans";font-weight:${w};unicode-range:${css.match(/unicode-range:\s*([^;}]+)/)[1]};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
 })))).join('\n');
 
-const server = spawn('node_modules/.bin/next', ['start', '-p', String(PORT)], { stdio: 'inherit' });
+const server = spawn('node_modules/.bin/next', ['start', '-p', String(PORT)], { stdio: 'inherit', env: { ...process.env, SITE_PASSWORD: 'off' } });
 const browser = await chromium.launch();
 try {
   for (let n = 0; ; n++) {
