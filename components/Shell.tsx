@@ -30,9 +30,12 @@ function Social({ className = '' }: { className?: string }) {
 export function Header() {
   return (
     <>
+      <p className="bg-brass px-4 py-1.5 text-center text-[13px] leading-snug font-semibold text-ink">
+        <T me="Demo prijedlog. Ovo nije zvanični sajt restorana." en="Demo proposal. This is not the restaurant's official website." />
+      </p>
       <div className="border-b rule bg-ink text-[13px] text-sand">
         <div className="shell flex min-h-11 items-center justify-between gap-2 sm:gap-6">
-          <span className="hidden sm:block">Blok 9, {STREET}</span>
+          <span className="hidden sm:block">{STREET}, Podgorica</span>
           <OpenStatus />
           <span className="flex items-center gap-3">
             <span className="hidden font-mono md:block">07:00–00:00</span>
@@ -86,7 +89,7 @@ export function Footer() {
         <Wordmark className="w-full max-w-3xl" sub={false} />
         <div className="mt-14 grid grid-cols-2 gap-10 lg:grid-cols-4">
           <address className="col-span-2 sm:col-span-1 leading-relaxed text-sand not-italic">
-            {STREET}, Blok 9<br />{CITY}<br />
+            {STREET}<br />{CITY}<br />
             <a href={PHONE_HREF} className={`${link} font-mono text-cream`}>{PHONE}</a><br />
             <a href={`mailto:${EMAIL}`} className={`${link} break-all`}>{EMAIL}</a>
           </address>
@@ -113,7 +116,7 @@ export function Footer() {
           )}
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t rule pt-6 text-[15px] text-sand">
-          <p>© 2026 Atrium Gastro Bar Podgorica</p>
+          <p><T me="Demo prijedlog sajta. Nije zvanični sajt restorana Atrium Gastro Bar, a kontakt podaci su izmišljeni." en="Website proposal. Not the official site of Atrium Gastro Bar, and the contact details are made up." /></p>
         </div>
       </div>
     </footer>

@@ -10,6 +10,7 @@ npm run dev
 Prije commita: `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 
 - **Podaci restorana** su u `lib/config.ts`, a meni i cijene u `lib/menu.ts`.
+- **Kontakt podaci su namjerno izmišljeni** jer restoran nije naručio sajt. Ne upisuj prave dok restoran ne pristane.
 - **Domen** se nigdje ne upisuje. Uzima se glavni domen Vercel projekta, pa poslije dodavanja domena treba jedan Redeploy.
 - **Demo i prave narudžbe:** bez podešenih promjenljivih iz `.env.example` sajt je demo i ima `noindex`. Kad se podese, narudžbe su prave i sajt se otvara Google-u. `/ponuda`, `/admin`, `/vozac` i `/pracenje` su uvijek `noindex`.
 - **Lozinka za sajt:** dok je `SITE_PASSWORD` podešen na Vercelu, bez nje se ne otvara nijedna stranica, PDF ni API (`middleware.ts`, `lib/gate.ts`). Bez te promjenljive sajt je zaključan za sve, a vrijednost `off` ga otvara svima. Repozitorijum je javan, zato lozinku ne upisuj u kod. Zaključan sajt Google ne može da prikaže. Poslije izmjene treba Redeploy.

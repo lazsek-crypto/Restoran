@@ -9,8 +9,8 @@ const instrument = Instrument_Serif({
 });
 const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-jetbrains', display: 'swap', preload: false });
 
-const title = 'Atrium Gastro Bar | Restoran i dostava, Blok 9, Podgorica';
-const description = 'Doručak, biftek i roštilj, burgeri, pizza i kokteli u Bloku 9. Naruči direktno, po cijenama iz lokala. Svakog dana 07:00–00:00, 067 129 020.';
+const title = 'Atrium Gastro Bar | Demo prijedlog sajta, Podgorica';
+const description = 'Demo prijedlog sajta, nije zvanični sajt restorana. Doručak, biftek i roštilj, burgeri, pizza i kokteli u Podgorici.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: 'sr_ME',
     title: 'Atrium Gastro Bar, Podgorica',
     description,
-    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Atrium Gastro Bar, Blok 9, Podgorica' }],
+    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Atrium Gastro Bar, demo prijedlog sajta' }],
   },
   twitter: { card: 'summary_large_image', images: [`${SITE_URL}/og.jpg`] },
 };

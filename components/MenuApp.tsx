@@ -182,7 +182,7 @@ function Checkout({ lines, total, blocked }: { lines: CartLine[]; total: number;
           </button>
         </>
       ) : (
-        <p className="text-[15px] text-sand">{t(`Preuzimaš u lokalu: ${STREET}, Blok 9.`, `Pick up at ${STREET}, Blok 9.`)}</p>
+        <p className="text-[15px] text-sand">{t(`Preuzimaš u lokalu: ${STREET}.`, `Pick up at ${STREET}.`)}</p>
       )}
       <fieldset>
         <legend className="mb-1.5 text-[15px] text-sand">{t('Plaćanje pri preuzimanju', 'Pay when you get it')}</legend>
@@ -322,7 +322,7 @@ export default function MenuApp() {
     <>
       {table && (
         <p className="bg-brass px-5 py-3 text-center font-semibold text-ink">
-          {t(`Dobrodošli za sto #${table} · Atrium Blok 9`, `Welcome to table #${table} · Atrium Blok 9`)}
+          {t(`Dobrodošli za sto #${table} · Atrium`, `Welcome to table #${table} · Atrium`)}
         </p>
       )}
       <div className="shell pt-12 pb-8 lg:pt-16">
@@ -330,7 +330,7 @@ export default function MenuApp() {
         <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-sand">
           {table
             ? t('Izaberi šta želiš, pa listu pokaži konobaru.', 'Pick what you like, then show the list to your waiter.')
-            : t('Naruči direktno iz Atriuma, po cijenama iz lokala. Besplatna dostava u Bloku 9 i okolini od 15 €.', 'Order straight from Atrium at restaurant prices. Free delivery in and around Blok 9 from €15.')}
+            : t('Naruči direktno iz Atriuma, po cijenama iz lokala. Besplatna dostava u Podgorici od 15 €.', 'Order straight from Atrium at restaurant prices. Free delivery in Podgorica from €15.')}
         </p>
         <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-sand">
           {t('Ako imaš alergiju, uvijek pitaj osoblje. Neke fotografije su ilustrativne.', 'If you have an allergy, always ask the staff. Some photos are illustrative.')}
