@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CalendarCheck, MessageCircle } from 'lucide-react';
+import DemoNote from './DemoNote';
 import { PHONE, WHATSAPP } from '@/lib/config';
 import { dayOf } from '@/lib/hours';
 import { useLang } from '@/lib/lang';
@@ -142,6 +143,7 @@ export function EventPlanner() {
       </label>
       {group(t('Meni', 'Menu'), MENUS, menu, setMenu)}
       <p className="rounded-xl bg-ink p-4 text-[15px] leading-relaxed text-sand">{message}</p>
+      <DemoNote />
       <a href={`${WHATSAPP}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="btn btn-brass">
         <MessageCircle aria-hidden="true" className="size-5" />
         {t('Pošalji upit na WhatsApp', 'Send on WhatsApp')}

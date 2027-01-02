@@ -89,7 +89,7 @@ export default async function PrintMenuPage() {
             <Wordmark className="pm-logo" />
             <p className="pm-tagline"><T me="Od jutarnje kafe do večernjeg koktela" en="From morning coffee to evening cocktails" /></p>
             <Arches />
-            <p className="pm-cover-foot"><span>Blok 9, Podgorica</span><span><T me="Svakog dana 07–00h" en="Every day 07:00–00:00" /></span></p>
+            <p className="pm-cover-foot"><span>Podgorica</span><span><T me="Svakog dana 07–00h" en="Every day 07:00–00:00" /></span></p>
           </div>
         </section>
 
@@ -103,7 +103,7 @@ export default async function PrintMenuPage() {
             </div>
             {page.arches && <Arches low />}
             <footer className="pm-foot">
-              <span>ATRIUM · Blok 9, Podgorica</span>
+              <span>ATRIUM · Podgorica</span>
               {page.note
                 ? <span className="pm-key"><T me={page.note[0]} en={page.note[1]} /></span>
                 : n < 7 && <span className="pm-key"><T me="V vege · Za alergene pitajte osoblje" en="V vegetarian · Ask our staff about allergens" /></span>}
@@ -114,16 +114,16 @@ export default async function PrintMenuPage() {
 
         <section className="pm-page pm-back">
           <div className="pm-back-top">
-            <h2><T me={<>Vidimo se<br /><em>u Bloku 9.</em></>} en={<>See you<br /><em>in Blok 9.</em></>} /></h2>
+            <h2><T me={<>Vidimo se<br /><em>u Atriumu.</em></>} en={<>See you<br /><em>at Atrium.</em></>} /></h2>
             <p><T me="Skenirajte kod za digitalni meni, dostavu i rezervacije." en="Scan the code for the digital menu, delivery and reservations." /></p>
             <a href={PRINTED_URL} className="pm-qr" aria-label={PRINTED_URL} dangerouslySetInnerHTML={{ __html: qr }} />
             <p className="pm-url">www.atriumgastrobar.me</p>
           </div>
           <div className="pm-facts">
-            <div><h3><T me="Adresa" en="Address" /></h3><p>{STREET}, Blok 9<br />{CITY}</p></div>
+            <div><h3><T me="Adresa" en="Address" /></h3><p>{STREET}<br />{CITY}</p></div>
             <div><h3><T me="Radno vrijeme" en="Hours" /></h3><p><T me={<>Svakog dana 07:00–00:00<br />Kuhinja do 23:30</>} en={<>Every day 07:00–00:00<br />Kitchen until 23:30</>} /></p></div>
             <div><h3><T me="Telefon" en="Phone" /></h3><p>{PHONE}</p></div>
-            <div><h3>Instagram</h3><p>@atrium_pg</p></div>
+            <div><h3><T me="Napomena" en="Note" /></h3><p><T me={<>Demo prijedlog,<br />nije zvanični meni</>} en={<>Demo proposal,<br />not an official menu</>} /></p></div>
           </div>
           <p className="pm-allergens">
             <T
@@ -131,7 +131,7 @@ export default async function PrintMenuPage() {
               en="Dishes may contain gluten, eggs, milk, fish, seafood, nuts, peanuts, soy, celery, mustard and sesame. If you have an allergy or intolerance, tell our staff before ordering. Prices are in euros."
             />
           </p>
-          <footer className="pm-foot"><span>ATRIUM · Blok 9, Podgorica</span><span>{TOTAL} / {TOTAL}</span></footer>
+          <footer className="pm-foot"><span>ATRIUM · Podgorica</span><span>{TOTAL} / {TOTAL}</span></footer>
         </section>
       </main>
     </div>

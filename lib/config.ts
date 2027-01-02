@@ -17,23 +17,23 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = host ? `https://${host}` : 'https://atriumgastrobar.me';
 export const API_BASE = '/api';
 
-export const PHONE = '067 129 020';
-// Published at the client's request before the domain was bought (30 Dec 2026).
-export const EMAIL = 'kontakt@atriumgastrobar.me';
-export const PHONE_HREF = 'tel:+38267129020';
-export const WHATSAPP = 'https://wa.me/38267129020';
-export const VIBER = 'viber://chat?number=%2B38267129020';
-export const STREET = 'Sava Čelebića 32/36';
+// Placeholders on purpose, at the client's request (2 Jan 2027): the restaurant did not
+// commission this site, so none of its real contact details may appear here. Do not
+// fill in real ones until the restaurant agrees.
+export const PHONE = '000 000 000';
+export const EMAIL = 'kontakt@example.com';
+export const PHONE_HREF = 'tel:000000000';
+export const WHATSAPP = 'https://wa.me/000000000';
+export const VIBER = 'viber://chat?number=000000000';
+export const STREET = 'Ulica primjera 1';
 export const CITY = '81000 Podgorica';
-export const FACEBOOK = 'https://www.facebook.com/atriumpg/?locale=sr_RS';
-export const INSTAGRAM = 'https://www.instagram.com/atrium_pg/?hl=en';
+export const FACEBOOK = 'https://www.facebook.com/';
+export const INSTAGRAM = 'https://www.instagram.com/';
 
-// The restaurant's own Google Maps pin. The coordinates in the brief
-// (42.4446, 19.2377) land about 650 m south of it.
-export const ATRIUM = { lat: 42.4504, lng: 19.2365 };
-export const REVIEWS_URL = 'https://www.google.com/maps?cid=4874229311511253136';
-export const MAP_EMBED_URL = 'https://www.google.com/maps?cid=4874229311511253136&output=embed';
-export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${ATRIUM.lat},${ATRIUM.lng}`;
+// A neutral point in the Gorica park, not the restaurant. Demo deliveries start here.
+export const ATRIUM = { lat: 42.4475, lng: 19.269 };
+export const MAP_EMBED_URL = 'https://www.google.com/maps?q=Podgorica&output=embed';
+export const DIRECTIONS_URL = 'https://www.google.com/maps/search/?api=1&query=Podgorica';
 
 export const RATING = '4.6';
 export const REVIEW_COUNT = 85;

@@ -8,37 +8,14 @@ import Photo from '@/components/Photo';
 import { Footer, Header, MobileBar } from '@/components/Shell';
 import T from '@/components/T';
 import {
-  ATRIUM, CITY, DIRECTIONS_URL, EMAIL, FACEBOOK, INSTAGRAM, PHONE, PHONE_HREF, RATING, REVIEW_COUNT, REVIEWS_URL, SITE_URL, STREET, euro,
+  CITY, DIRECTIONS_URL, EMAIL, FACEBOOK, INSTAGRAM, PHONE, PHONE_HREF, RATING, REVIEW_COUNT, SITE_URL, STREET, euro,
 } from '@/lib/config';
 import { CATEGORIES, ITEM, MENU, type PhotoName } from '@/lib/menu';
 
 export const dynamic = 'force-static';
 export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
 
-// No aggregateRating: Google does not accept a rating that a business marks up
-// about itself, and copying Google's own is against the rules. It is plain text.
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Restaurant',
-  '@id': `${SITE_URL}#restaurant`,
-  name: 'Atrium Gastro Bar',
-  alternateName: 'Atrium Lounge Bar',
-  url: SITE_URL,
-  image: `${SITE_URL}/og.jpg`,
-  telephone: '+38267129020',
-  email: EMAIL,
-  address: { '@type': 'PostalAddress', streetAddress: `${STREET}, Blok 9`, addressLocality: 'Podgorica', postalCode: '81000', addressCountry: 'ME' },
-  geo: { '@type': 'GeoCoordinates', latitude: ATRIUM.lat, longitude: ATRIUM.lng },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '07:00',
-    closes: '00:00',
-  },
-  acceptsReservations: true,
-  hasMenu: `${SITE_URL}/meni`,
-  sameAs: [FACEBOOK, INSTAGRAM],
-};
+// No schema.org data: this is an unofficial demo and must not describe itself to Google as the restaurant.
 
 const DAY: { time: string; photo: PhotoName; me: [string, string]; en: [string, string]; className: string }[] = [
   { time: '07:00–13:00', photo: 'fit', me: ['Jutro i doručak', 'Kafa, omleti i tople priganice. Doručak služimo do 13h.'], en: ['Morning and breakfast', 'Coffee, omelettes and warm priganice. Breakfast is served until 13:00.'], className: 'lg:mt-24' },
@@ -68,7 +45,6 @@ export default function AtriumPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Header />
       <main>
         <section id="top" className="relative isolate flex min-h-[calc(100svh-11rem)] items-end overflow-hidden lg:min-h-[46rem] lg:items-center">
@@ -79,8 +55,8 @@ export default function AtriumPage() {
           <div className="shell pt-44 pb-12 lg:py-20">
             <h1 className="max-w-[17ch] font-display text-[clamp(2.75rem,6.600vw,5.750rem)] leading-[.98] tracking-[-0.01em]">
               <T
-                me={<>Jutarnja kafa, vrhunski <em className="text-brass">gastro</em> sto i večernji lounge u srcu Bloka 9.</>}
-                en={<>Morning coffee, a serious <em className="text-brass">gastro</em> table and a late lounge in the heart of Blok 9.</>}
+                me={<>Jutarnja kafa, vrhunski <em className="text-brass">gastro</em> sto i večernji lounge u srcu Podgorice.</>}
+                en={<>Morning coffee, a serious <em className="text-brass">gastro</em> table and a late lounge in the heart of Podgorica.</>}
               />
             </h1>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -88,10 +64,10 @@ export default function AtriumPage() {
               <a href="#rezervacije" className="btn btn-line bg-ink/40"><T me="Rezerviši sto" en="Book a table" /></a>
             </div>
             <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] text-cream/90">
-              <a href={REVIEWS_URL} {...external} className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+              <span className="inline-flex min-h-11 items-center gap-2">
                 <Star aria-hidden="true" className="size-4 fill-brass text-brass" />
                 <span><strong>{RATING}</strong> <T me={`(${REVIEW_COUNT} Google recenzija)`} en={`(${REVIEW_COUNT} Google reviews)`} /></span>
-              </a>
+              </span>
               <span><T me="Direktna dostava, bez provizije" en="Direct delivery, no commission" /></span>
             </p>
           </div>
@@ -188,7 +164,7 @@ export default function AtriumPage() {
         <section id="dostava" className="border-t rule bg-coal py-20 lg:py-32">
           <div className="shell">
             <Head index={idx('03', 'Direktna dostava', 'Direct delivery')} me="Od naše kuhinje do tvojih vrata" en="From our kitchen to your door">
-              <T me="Naručuješ direktno od nas, bez aplikacija i skrivenih taksi. Dostava u Bloku 9 i okolini je besplatna za narudžbe od 15 €." en="You order straight from us, with no apps and no hidden fees. Delivery in and around Blok 9 is free from €15." />
+              <T me="Naručuješ direktno od nas, bez aplikacija i skrivenih taksi. Dostava u Podgorici je besplatna za narudžbe od 15 €." en="You order straight from us, with no apps and no hidden fees. Delivery in Podgorica is free from €15." />
             </Head>
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <ol className="lg:col-span-5">
@@ -266,7 +242,6 @@ export default function AtriumPage() {
               <p className="font-mono text-[13px] text-brass">{idx('05', 'Utisci', 'Reviews')}</p>
               <p className="mt-4 font-display text-[8rem] leading-[.8]">{RATING}</p>
               <p className="mt-6 text-lg text-sand"><T me={`Prosjek iz ${REVIEW_COUNT} Google recenzija`} en={`Average of ${REVIEW_COUNT} Google reviews`} /></p>
-              <a href={REVIEWS_URL} {...external} className="btn btn-line mt-6"><T me="Pročitaj na Googleu" en="Read on Google" /><ArrowUpRight aria-hidden="true" className="size-4" /></a>
             </div>
             <figure data-rise className="lg:col-span-8">
               <blockquote className="font-display text-[clamp(2rem,4.200vw,3.500rem)] leading-[1.12]">
@@ -291,7 +266,7 @@ export default function AtriumPage() {
               <div id="kontakt" className="grid content-start gap-6 lg:col-span-5">
                 <MapOnDemand />
                 <div className="grid gap-1 text-lg">
-                  <p>{STREET}, Blok 9, {CITY}</p>
+                  <p>{STREET}, {CITY}</p>
                   <p className="text-sand"><T me="Svakog dana 07:00–00:00, kuhinja do 23:30" en="Every day 07:00–00:00, kitchen until 23:30" /></p>
                   <p><a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center break-all text-brass underline-offset-4 hover:underline">{EMAIL}</a></p>
                 </div>
